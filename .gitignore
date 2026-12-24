@@ -1,0 +1,16 @@
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.db
+*.duckdb
+.DS_Store
+.vscode/
+
+# Keep raw project data private until sharing permission is confirmed
+data/
+
+# Temporary execution output
+analysis_output.txt
