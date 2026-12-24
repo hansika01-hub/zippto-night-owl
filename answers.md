@@ -105,8 +105,31 @@ SELECT count(*) AS raw_utc_rows FROM raw WHERE created_at LIKE '%Z';
 free_delivery   0.74671    14.855
 ```
 ```sql
-WITH u AS (SELECT experiment_group g, count(*) users FROM read_csv('data/experiment_assignment.csv') GROUP BY 1),
-n AS (SELECT grp g, count(*) orders FROM orders WHERE post AND night GROUP BY 1),
-r AS (SELECT g, orders/users::DOUBLE AS per_user FROM u JOIN n USING(g))
-SELECT g, round(per_user,5) per_user, round(100*(per_user/(SELECT per_user FROM r WHERE g='control')-1),3) AS lift_pct FROM r;
+WITH u AS (
+    SELECT experiment_group AS g, count(*) AS users
+    FROM read_csv('data/experiment_assignment.csv')
+    GROUP BY 1
+),
+n AS (
+    SELECT grp AS g, count(*) AS orders
+    FROM orders
+    WHERE post AND night
+    GROUP BY 1
+),
+r AS (
+    SELECT u.g,
+           coalesce(n.orders, 0) / u.users::DOUBLE AS per_user
+    FROM u
+    LEFT JOIN n USING(g)
+)
+SELECT
+    g,
+    round(per_user, 5) AS per_user,
+    round(
+        100 * (
+            per_user /
+            (SELECT per_user FROM r WHERE g = 'control') - 1
+        ), 3
+    ) AS lift_pct
+FROM r;
 ```

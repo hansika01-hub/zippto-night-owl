@@ -1,19 +1,22 @@
 # Zippto Night Owl: report
 
 ## CFO memo
-**Decision: do not expand or keep nights as they run today. Stop free night delivery, and give night service 6 weeks to break even store by store, closing the night shift where it does not.**
 
-Since launch (28 Sep to 22 Nov 2026):
+**Decision: Do not expand or continue night operations in their current form. Stop free night delivery and give night service six weeks to reach break-even store by store. Close night shifts at stores that fail to meet the target.**
 
-1. **Nights lose money.** Contribution per order is −₹21.5 at night and +₹97.2 by day (total night loss about ₹6.3 lakh). Before store cost a night order earns ₹48.7, so a store needs about 47 orders a night to break even; the average is about 33. Hyderabad (−₹52.1) and Gurugram (−₹50.7) are worst.
-2. **Free delivery buys orders at a loss, and the effect fades. Repeat rate alone does not show profit.** Night orders per assigned user rose 14.9% (+0.097, 95% CI 0.067 to 0.126), but the lift fell from 37% in week 1 to no detectable lift in week 8 (−0.03%, 95% CI −7.5% to 7.4%). Night conversion did not change significantly. Total contribution per user fell ₹14.2 (CI ₹7.9 to ₹20.4).
-3. **No detectable day-time habit.** Night users' day orders per week were flat (0.43 before and after), as were other customers' (observational comparison). Free delivery did not significantly change day orders.
+Since launch (28 September to 22 November 2026):
+
+1. **Night operations are losing money.** Contribution per order is −₹21.5 at night compared with +₹97.2 during the day. The total night contribution loss is approximately ₹6.3 lakh. Before store cost, a night order earns ₹48.7. A store needs approximately 47 orders per night to break even, while the current average is about 33. Hyderabad (−₹52.1 per order) and Gurugram (−₹50.7 per order) have the weakest night economics.
+
+2. **Free delivery increases night-order frequency, but the increase fades and does not improve profitability.** Night orders per assigned customer increased by 14.9% (+0.097 orders per customer; 95% CI: 0.067 to 0.126). However, the weekly lift declined from 36.6% in week 1 to approximately zero in week 8. Night conversion did not increase significantly. Although GMV per assigned customer increased by ₹73.97 (95% CI: ₹35.99 to ₹111.95), total contribution per assigned customer decreased by ₹14.16 (95% CI: −₹20.39 to −₹7.93).
+
+3. **There is no clear evidence of a day-time habit improvement.** Night users' day orders per week remained approximately flat before and after launch (0.432 before and 0.430 after). This is an observational comparison, not proof of a causal effect. Free delivery also did not significantly change day orders in the experiment.
 
 **Risks**
-- Eight weeks is short; long-term retention effects are not measured.
-- Charging ₹25 to everyone may reduce demand. The paying group still lost about ₹8 per order (per-customer average), so ending free delivery is not enough on its own.
-- Closing stores may lose some customers altogether.
-- Deducting refunds from margin makes nights worse (−₹24 to −₹34 per order, depending on whether only margin or the full refund is lost).
+- The experiment covers only eight weeks; long-term retention effects are not measured.
+- Charging ₹25 to everyone may reduce demand. The control group still had negative average night contribution per order, so ending free delivery alone may not make night operations profitable.
+- Closing stores may cause some customers to be lost.
+- Deducting refunds from margin makes night economics worse (approximately −₹24 to −₹34 per order, depending on the refund treatment).
 
 ## Data quality (M1)
 | Issue | Rows | Fix |
@@ -27,14 +30,110 @@ Since launch (28 Sep to 22 Nov 2026):
 
 Delivered orders after cleaning: 316,981.
 
-## Experiment notes (M4)
-- Groups: 21,098 free, 20,902 control. City mix, pre-period orders and GMV are balanced. Signup tenure differs by 3 days (p = 0.009): small, but disclosed.
-- Adjusting for city, tenure and pre-launch orders leaves the night-order effect at +0.097.
-- AOV did not change (−₹0.4, CI −6.4 to 5.6). Night margin per user fell ₹19.2.
-- Frequency and margin per order compare only customers who ordered at night, which is selected after treatment, so treat them as descriptive.
-- p-values are not adjusted for multiple tests.
 
-- Hour band by city margin and the full audit are in AUDIT.md.
+## Experiment readout (M4): Free delivery vs control
+
+### 1. Experiment setup
+
+The experiment compared customers assigned to free night delivery with customers in the control group.
+
+- Free-delivery group: 21,098 customers.
+- Control group: 20,902 customers.
+- Observation period: eight weeks after launch.
+- Analysis unit: assigned customer.
+- Customers with no orders were retained with zero outcomes for customer-level comparisons.
+
+### 2. Randomisation checks
+
+| Check | Result | p-value |
+|---|---|---:|
+| Pre-period orders | Difference: -0.0065 | 0.8257 |
+| Pre-period GMV | Difference: -₹11.13 | 0.5337 |
+| Customer tenure | Difference: -2.95 days | 0.0088 |
+| City distribution | Chi-square: 2.4062, df = 3 | 0.4925 |
+
+Pre-period orders, GMV and city distribution show no statistically significant imbalance. Customer tenure differs by approximately three days and is statistically significant. This is a small difference, but it is disclosed as a limitation.
+
+### 3. Treatment effects
+
+Results below compare average outcomes per assigned customer, except where explicitly labelled as converter-only.
+
+| Metric | Free delivery | Control | Difference |
+|---|---:|---:|---:|
+| Night conversion | 21.53% | 21.18% | +0.35 pp |
+| Night orders per assigned user | 0.7467 | 0.6501 | +0.0966 |
+| Day orders per assigned user | 3.4539 | 3.4213 | +0.0326 |
+| GMV per assigned user | ₹2,346.43 | ₹2,272.46 | +₹73.97 |
+| Night contribution per assigned user | -₹24.58 | -₹5.41 | -₹19.17 |
+| Total contribution per assigned user | ₹311.97 | ₹326.13 | -₹14.16 |
+
+### 4. Statistical significance and confidence intervals
+
+| Metric | Difference | 95% CI | p-value |
+|---|---:|---:|---:|
+| Night conversion | +0.00353 | [-0.00431, 0.01137] | 0.3773 |
+| Night orders/user | +0.09658 | [0.06696, 0.12619] | <0.001 |
+| Day orders/user | +0.03263 | [-0.02598, 0.09124] | 0.2752 |
+| GMV/user | +₹73.97 | [₹35.99, ₹111.95] | 0.000135 |
+| Night contribution/user | -₹19.17 | [-₹20.50, -₹17.84] | <0.001 |
+| Total contribution/user | -₹14.16 | [-₹20.39, -₹7.93] | <0.001 |
+
+Free delivery significantly increased night-order frequency and GMV per assigned customer. However, the increase in GMV did not translate into higher contribution margin.
+
+Night conversion and daytime order differences were not statistically significant.
+
+### 5. AOV and converter-level analysis
+
+Among customers who placed at least one night order:
+
+| Metric | Free delivery | Control | Difference |
+|---|---:|---:|---:|
+| Night orders per converter | 3.469 | 3.070 | +0.398 |
+| Night AOV | ₹473.89 | ₹474.34 | -₹0.45 |
+| Contribution per night order | -₹33.00 | -₹8.33 | -₹24.68 |
+
+AOV did not change significantly (p = 0.8845; 95% CI: -₹6.45 to ₹5.56).
+
+These converter-only comparisons are descriptive, not causal, because becoming a night-order customer happens after treatment assignment. The all-assigned-user GMV and contribution results are the primary customer-level comparisons.
+
+### 6. Novelty effect over eight weeks
+
+Weekly relative lift in night orders per assigned customer was calculated for the free-delivery group against control.
+
+A customer-level bootstrap with 1,000 resamples was used to calculate the weekly 95% confidence intervals.
+
+| Week | Lift | Bootstrap 95% CI |
+|---:|---:|---:|
+| 1 | 36.57% | 27.94% to 46.37% |
+| 2 | 27.19% | 17.97% to 37.87% |
+| 3 | 12.05% | 4.23% to 20.98% |
+| 4 | 14.42% | 6.23% to 23.41% |
+| 5 | 10.19% | 2.02% to 18.78% |
+| 6 | 12.51% | 4.95% to 21.09% |
+| 7 | 7.47% | -1.31% to 15.77% |
+| 8 | -0.03% | -7.07% to 7.29% |
+
+The treatment lift declined from 36.57% in week 1 to approximately zero in week 8. The confidence intervals include zero in weeks 7 and 8.
+
+This is consistent with a possible novelty effect, although the analysis cannot prove novelty is the only reason for the decline.
+
+### 7. Interpretation and limitations
+
+- Free delivery increased night-order frequency and GMV per assigned user.
+- It reduced contribution margin per assigned user.
+- Night conversion did not show a statistically significant increase.
+- The AOV comparison among converters is descriptive because it conditions on a post-treatment outcome.
+- Customer tenure showed a small pre-experiment imbalance.
+- Main outcome confidence intervals use a normal approximation; weekly relative-lift intervals use bootstrap resampling.
+- p-values are not adjusted for multiple comparisons.
+- The eight-week observation period is insufficient to establish long-term customer retention or habit formation.
+
+### 8. M4 conclusion
+
+Free night delivery generated additional night demand and GMV, but the additional demand did not improve profitability. The contribution margin per assigned customer declined, and the treatment lift weakened substantially over the eight-week period.
+
+The results do not support expanding free night delivery as a permanent blanket offer under the current cost structure.
+
 
 ## Bonus
 - Day behaviour of night users: flat (observational, not causal).
