@@ -1,4 +1,4 @@
-
+@"
 __pycache__/
 *.py[cod]
 .venv/
@@ -9,8 +9,9 @@ venv/
 .DS_Store
 .vscode/
 
-# Keep raw project data private until sharing permission is confirmed
+# Keep raw dataset private
 data/
 
-# Temporary execution output
+# Temporary output
 analysis_output.txt
+"@ | Set-Content .gitignore

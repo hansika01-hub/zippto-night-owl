@@ -47,8 +47,8 @@ SELECT night, round(100*avg((delivered_minutes<=promised_minutes)::INT),3) AS on
 ## Q6
 ```
  night  cm_per_order
-  True       -21.522
  False        97.174
+  True       -21.522
 ```
 ```sql
 SELECT night, round((sum(cm) - CASE WHEN night THEN (SELECT coalesce(sum(cost),0) FROM empty_cost) ELSE 0 END)/count(*),3) AS cm_per_order FROM orders WHERE post GROUP BY night;
