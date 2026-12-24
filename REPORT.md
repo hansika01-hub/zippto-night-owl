@@ -134,6 +134,60 @@ Free night delivery generated additional night demand and GMV, but the additiona
 
 The results do not support expanding free night delivery as a permanent blanket offer under the current cost structure.
 
+## Dashboard (M5)
+
+### Dashboard overview
+
+A Streamlit dashboard was developed to monitor Zippto Night Owl's order performance, revenue, customer behaviour and contribution margin across the 16-week dataset.
+
+### Key performance indicators
+
+The dashboard displays six KPIs:
+
+1. **Orders:** Total number of delivered orders in the selected data.
+2. **GMV:** Total gross merchandise value.
+3. **AOV:** Average GMV per order.
+4. **Contribution margin per order:** Average contribution margin after rider cost, packaging and allocated night store cost. Refunds are not deducted.
+5. **Repeat rate:** Percentage of customers with at least two orders in the selected data.
+6. **On-time delivery:** Percentage of orders delivered within or before the promised time.
+
+### Filters
+
+Users can filter dashboard results by:
+
+- City
+- Hour band (IST)
+- Week
+- Experiment group (free delivery or control)
+
+All KPI cards, weekly trends and drill-down results update according to the selected filters.
+
+### Weekly trends
+
+The dashboard provides weekly trend graphs for all six KPIs: orders, GMV, AOV, contribution margin per order, repeat rate and on-time delivery.
+
+The reporting period contains 16 weeks, beginning on 3 August 2026. Week 9 begins on 28 September 2026, the night-service launch date.
+
+### Drill-down analysis
+
+Two levels of drill-down are available:
+
+1. **Summary drill-down:** Metrics can be grouped by city, hour band, experiment group, week or store ID.
+2. **Order-level drill-down:** Users select a city and store to inspect individual orders, including order ID, timestamp, GMV, discount, delivery fee, contribution margin and on-time status.
+
+The order-level table displays up to 500 recent orders for the selected store.
+
+### Validation
+
+The dashboard was opened and manually tested.
+
+- All six KPI cards displayed values.
+- City, hour-band, week and experiment-group filters updated the results.
+- Weekly trend graphs displayed the selected metric.
+- Summary drill-down displayed the selected grouping.
+- Store selection displayed individual order records.
+- The overall delivered-order count matched the cleaned dataset: 316,981 orders.
+
 
 ## Bonus
 - Day behaviour of night users: flat (observational, not causal).
