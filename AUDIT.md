@@ -65,3 +65,18 @@ Per-order averages in ₹. Margin = net revenue − rider − packaging − stor
 | 5 22-24 | Gurugram | 2611 | 575.90 | 139.26 | 42.00 | 7.00 | 0.00 | 90.26 |
 | 5 22-24 | Hyderabad | 2556 | 581.59 | 140.37 | 42.00 | 7.00 | 0.00 | 91.37 |
 | 5 22-24 | Mumbai | 4532 | 577.30 | 139.41 | 42.00 | 7.00 | 0.00 | 90.41 |
+
+## M2 conclusion
+
+Night delivery is contribution-margin negative in all four cities.
+
+| Metric | Contribution margin/order |
+|---|---:|
+| Night | -₹21.52 |
+| Day | +₹97.17 |
+
+Hyderabad (-₹52.14) and Gurugram (-₹50.65) have the largest night losses.
+
+The main operational concern is low night order density, which increases the allocated fixed store cost per order. Higher night rider costs also contribute to the negative margin.
+
+All 20 city-hour-band combinations were calculated. The 173,726 post-launch delivered orders in the margin output were independently verified against DuckDB.
