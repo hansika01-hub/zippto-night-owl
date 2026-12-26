@@ -9,16 +9,13 @@ venv/
 .DS_Store
 .vscode/
 
-# Ignore all supplied original datasets
-data/*
-
-# Include only the cleaned dataset
-!data/clean_orders.parquet
-
-# Protect API keys
-.streamlit/secrets.toml
-streamlit/secrets.toml
+# Keep raw dataset private
+data/
 
 # Temporary output
 analysis_output.txt
 "@ | Set-Content .gitignore
+
+.streamlit/secrets.toml
+
+streamlit/secrets.toml
