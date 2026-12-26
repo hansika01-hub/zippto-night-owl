@@ -21,16 +21,13 @@ The goal is to help the business decide whether its night-delivery service shoul
 
 Explore the dashboard and its interactive visualizations.
 
-### Main Dashboard
+![Main Dashboard](screenshots/Screenshot%202026-12-26%20225635.png)
 
 
-
-### Night vs Day Order Distribution
-
+![City and Store Drill-down](screenshots/Screenshot%202026-12-26%20225921.png)
 
 
-### Weekly Performance Trend
-
+![Weekly Performance Trend](screenshots/Screenshot%202026-12-26%20225819.png)
 
 
 
