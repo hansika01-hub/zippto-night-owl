@@ -19,12 +19,14 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("💬 Ask the Data")
-
-st.caption(
-    "Ask questions about Zippto Night Owl in normal English. "
-    "Follow-up questions remember your previous conversation."
-)
+st.markdown("""<style>
+.hero{background:linear-gradient(120deg,#171347,#4B32B8);color:#fff;padding:1.4rem 1.8rem;border-radius:16px;margin-bottom:1rem}
+.hero h1{color:#fff;margin:0;padding:0}.hero p{margin:.3rem 0 0;color:#FFD37A}
+[data-testid="stChatMessage"]{background:rgba(108,76,241,.08);border-radius:14px;padding:1rem}
+.stButton button{border:1.5px solid #6C4CF1;border-radius:20px}
+</style>
+<div class="hero"><h1>💬 Ask the Data</h1>
+<p>Ask in plain English and get a short, simple answer.</p></div>""", unsafe_allow_html=True)
 
 MODEL = "gemini-3.5-flash-lite"
 
@@ -325,7 +327,7 @@ def format_value(column, value):
     if isinstance(value, (int, float)):
 
         if any(word in column_lower for word in [
-            "margin", "gmv", "revenue", "aov",
+            "cm", "margin", "gmv", "revenue", "aov",
             "price", "cost", "amount", "spend"
         ]):
             return f"₹{value:,.2f}"
@@ -345,41 +347,41 @@ def format_value(column, value):
     return str(value)
 
 
-def generate_answer(question, result):
-
-    if result.empty:
-        return "The query returned no matching records."
+def table_answer(result):
 
     lines = []
 
-    # Describe the result rows
-    for _, row in result.iterrows():
+    for _, row in result.head(5).iterrows():
 
-        parts = []
+        lines.append("- " + ", ".join(
+            f"{c.replace('_', ' ').capitalize()}: **{format_value(c, v)}**"
+            for c, v in row.items()
+        ))
 
-        for column, value in row.items():
+    return "\n".join(lines)
 
-            parts.append(
-                f"**{column.replace('_', ' ').title()}:** "
-                f"{format_value(column, value)}"
-            )
 
-        lines.append("- " + " | ".join(parts))
+def generate_answer(question, result):
 
-    answer = (
-        "Here is what the Zippto Night Owl data shows:\n\n"
-        + "\n".join(lines)
-    )
+    if result.empty:
+        return "I found no matching orders for that question."
 
-    # Add a short interpretation for city rankings
-    if "city" in result.columns and len(result) > 1:
+    prompt = f"""
+Answer the question in 1 to 3 short sentences of simple English.
+Start with the answer itself. Use only the numbers in the result.
+Money is in Indian rupees. Columns named pct or rate are percentages.
+Do not mention SQL, tables or column names.
 
-        answer += (
-            "\n\nThe rows above are the cities returned "
-            "by the query, in the displayed order."
-        )
+QUESTION: {question}
+RESULT (first 20 of {len(result)} rows):
+{result.head(20).to_string(index=False)}
+"""
 
-    return answer
+    try:
+        return generate_with_retry(prompt)
+
+    except Exception:
+        return table_answer(result)
 
 
 # ==================================================
@@ -411,7 +413,8 @@ for message in st.session_state.messages:
 
             if not previous_df.empty:
 
-                st.dataframe(
+                with st.expander("See the numbers"):
+                    st.dataframe(
                     previous_df,
                     use_container_width=True
                 )
@@ -433,6 +436,20 @@ for message in st.session_state.messages:
 question = st.chat_input(
     "Ask a question or a follow-up question..."
 )
+
+if not st.session_state.messages:
+
+    st.markdown("**Try one of these:**")
+
+    examples = [
+        "Which city loses the most money at night?",
+        "Is night delivery on time more often than day?",
+        "Did free delivery increase night orders?"
+    ]
+
+    for box, example in zip(st.columns(3), examples):
+        if box.button(example, use_container_width=True):
+            question = example
 
 
 # ==================================================
@@ -502,14 +519,11 @@ if question:
                 # Show actual query results
                 if not result.empty:
 
-                    st.markdown(
-                        "**Data supporting this answer:**"
-                    )
-
-                    st.dataframe(
-                        result,
-                        use_container_width=True
-                    )
+                    with st.expander("See the numbers"):
+                        st.dataframe(
+                            result,
+                            use_container_width=True
+                        )
 
                     with st.expander("View generated SQL"):
 
