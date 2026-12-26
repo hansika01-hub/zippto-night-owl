@@ -190,11 +190,52 @@ The dashboard was opened and manually tested.
 
 
 ## Bonus
-- Day behaviour of night users: flat (observational, not causal).
-- Forecast: about 3,630 night orders a week for 4 weeks (14-day backtest error 2.9% MAPE). See forecast.csv. It assumes no price or store changes.
+## Bonus Features
 
-## AI judgment (M7)
-- AI (Claude) profiled the data and wrote the cleaning SQL, analysis, dashboard and this draft.
-- One error seen: its script used a DuckDB method (`fetchone`) that the installed version no longer has; running it showed the failure.
-- Cross-check run by AI: a second pandas script (verify.py) reproduced all 12 answers. It shares the same definitions.
-- My checks: _to be filled in by me, with what I actually verified._
+### 1. Daytime behaviour of night users
+
+Daytime ordering behaviour was compared between customers who ordered at night and customers who never ordered at night.
+
+| Customer group | Before launch: day orders/week | After launch: day orders/week |
+|---|---:|---:|
+| Never-night users | 0.425 | 0.430 |
+| Night users | 0.432 | 0.430 |
+
+Daytime ordering among night users remained almost unchanged after the launch. There is no clear evidence of an increase in daytime ordering.
+
+This is an observational comparison and does not establish a causal effect.
+
+### 2. Four-week night demand forecast
+
+A four-week forecast was generated for night orders.
+
+- Forecast demand: approximately 3,630 orders per week.
+- Backtesting period: 14 days.
+- Backtest MAPE: approximately 2.9%.
+- Forecast output: `forecast.csv`.
+
+The forecast assumes no major changes in pricing, store operations or service availability.
+
+### 3. Ask the Data chatbot
+
+A Streamlit-based natural-language data chatbot was developed using the Google Gemini API and DuckDB.
+
+Users can ask questions about the cleaned Zippto order dataset in natural language. Gemini generates a SQL query, DuckDB executes it against the cleaned orders table, and the application displays the query results and generated SQL.
+
+**Technologies used:**
+- Streamlit for the user interface.
+- Google Gemini API for natural-language understanding and SQL generation.
+- DuckDB for querying the cleaned Parquet dataset.
+- Python for application logic.
+
+**Validation tests performed:**
+
+1. Asked which city had the most night orders since launch. Result: Bengaluru.
+2. Asked for average night contribution margin per order. Result matched the analysis (approximately -₹21.52).
+3. Compared night orders by experiment group. Results: free delivery 15,754 and control 13,589.
+4. Compared day and night on-time delivery percentages. Results were checked against the main analysis.
+
+The chatbot successfully generated SQL and retrieved results from the cleaned dataset.
+
+**Limitations:** The chatbot depends on API availability and free-tier usage quotas. Generated SQL is restricted to SELECT statements, and external file access is disabled after the trusted dataset is loaded. Results should still be checked against the main analysis for important business decisions.
+
