@@ -105,8 +105,8 @@ Explore the dashboard and its interactive visualizations.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/hansika01-hub/zipto-night-owl.git
-cd zipto-night-owl
+git clone https://github.com/hansika01-hub/zippto-night-owl.git
+cd zippto-night-owl
 ```
 
 ### 2. Install dependencies
